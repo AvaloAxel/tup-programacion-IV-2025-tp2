@@ -1,0 +1,38 @@
+@base = http://localhost:3001
+
+### Crear (OK)
+POST {{base}}/tareas
+Content-Type: application/json
+
+{
+  "nombre": "Comprar pan",
+  "completada": false
+}
+
+### Crear duplicada (409)
+POST {{base}}/tareas
+Content-Type: application/json
+
+{
+  "nombre": "comprar pan"
+}
+
+### Listar todas
+GET {{base}}/tareas
+
+### Filtrar completadas
+GET {{base}}/tareas?completada=true
+
+### (Opcional) Leer una
+GET {{base}}/tareas/1
+
+### (Opcional) Marcar completada
+PUT {{base}}/tareas/1
+Content-Type: application/json
+
+{
+  "completada": true
+}
+
+### (Opcional) Borrar
+DELETE {{base}}/tareas/1
