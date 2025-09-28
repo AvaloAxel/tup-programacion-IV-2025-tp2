@@ -1,0 +1,52 @@
+@base = http://localhost:3001/alumnos
+
+### Crear (asegúrate de tener una materia con id=1)
+POST {{base}}
+Content-Type: application/json
+
+{
+  "nombre": "k Pérez",
+  "materia_id": 1,
+  "nota1": 7,
+  "nota2": 6,
+  "nota3": 8
+}
+
+### Duplicado (409)
+POST {{base}}
+Content-Type: application/json
+
+{
+  "nombre": "Juan Péez",
+  "materia_id": 1,
+  "nota1": 9,
+  "nota2": 9,
+  "nota3": 9
+}
+
+### Listar todos
+GET {{base}}
+
+### Filtrar por materia
+GET {{base}}?materia_id=1
+
+### Filtrar por nombre (like)
+GET {{base}}?nombre=Juan
+
+### Leer uno
+GET {{base}}/1
+
+### Modificar (cambiar notas)
+PUT {{base}}/1
+Content-Type: application/json
+
+{ "nota1": 9, "nota2": 8.5, "nota3": 10 }
+
+### Modificar (cambiar nombre y materia, validando duplicado)
+PUT {{base}}/1
+Content-Type: application/json
+
+{ "nombre": "Juan P.", "materia_id": 1 }
+
+### (Opcional) Borrar
+DELETE {{base}}/1

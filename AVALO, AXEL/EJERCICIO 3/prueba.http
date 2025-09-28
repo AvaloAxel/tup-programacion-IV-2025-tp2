@@ -1,0 +1,43 @@
+@base = http://localhost:3001
+
+### Crear materia
+POST {{base}}/materias
+Content-Type: application/json
+
+{ "nombre": "Probabilidad y Estadística" }
+
+### Listar materias
+GET {{base}}/materias
+
+### Crear alumno (usar el id real de la materia)
+POST {{base}}/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Juan Pérez",
+  "materia_id": 1,
+  "nota1": 8,
+  "nota2": 7,
+  "nota3": 9
+}
+
+### Duplicado (409)
+POST {{base}}/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "adriam Pérez",
+  "materia_id": 1,
+  "nota1": 1,
+  "nota2": 5,
+  "nota3": 6
+}
+
+### Listar alumnos (todos)
+GET {{base}}/alumnos
+
+### Filtrar por materia
+GET {{base}}/alumnos?materia_id=1
+
+### Filtrar por nombre (like)
+GET {{base}}/alumnos?nombre=Juan

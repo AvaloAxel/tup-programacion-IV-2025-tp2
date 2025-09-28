@@ -1,0 +1,28 @@
+@base = http://localhost:3001/materias
+
+### Crear
+POST {{base}}
+Content-Type: application/json
+
+{ "nombre": "Matemática" }
+
+### Crear duplicada (409)
+POST {{base}}
+Content-Type: application/json
+
+{ "nombre": "matemática" }
+
+### Listar
+GET {{base}}
+
+### Leer una
+GET {{base}}/1
+
+### Modificar
+PUT {{base}}/1
+Content-Type: application/json
+
+{ "nombre": "Álgebra" }
+
+### (Opcional) Borrar
+DELETE {{base}}/1
