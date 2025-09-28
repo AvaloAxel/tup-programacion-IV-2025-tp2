@@ -1,0 +1,23 @@
+### Crear un rectángulo
+@url = http://localhost:3001/
+
+Enviar mensaje a @axel
+
+Content-Type: application/json
+
+{
+  "base": 5,
+  "altura": 3
+}
+
+### Crear un cuadrado
+POST http://localhost:3001/calculos
+Content-Type: application/json
+
+{
+  "base": 4,
+  "altura": 4
+}
+
+### Consultar todos los cálculos
+GET http://localhost:3001/calculos
